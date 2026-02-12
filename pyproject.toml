@@ -1,0 +1,27 @@
+[project]
+name = "aigent"
+version = "0.1.0"
+description = "AIgent — local voice-to-text with LLM processing for macOS"
+requires-python = ">=3.11"
+dependencies = [
+    "mlx-whisper",
+    "openai",
+    "sounddevice",
+    "pynput",
+    "rumps",
+    "pyyaml",
+    "pyperclip",
+    "numpy",
+    "pyobjc-framework-Quartz",
+]
+
+[project.scripts]
+aigent = "voicetool.cli:main"
+vt = "voicetool.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voicetool"]
